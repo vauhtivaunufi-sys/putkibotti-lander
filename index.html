@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PutkiBotti — Putkityöt nopeasti ja luotettavasti</title>
+  <meta name="description" content="PutkiBotti yhdistää sinut lähialueen ammattilaisiin sekunneissa. Kuvaa ongelma, saat tarjoukset, maksa turvallisesti." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:      #1E3A5F;
+      --blue-mid:  #2B5BA8;
+      --accent:    #F5A623;
+      --light:     #F4F7FB;
+      --text:      #1A1A2E;
+      --muted:     #6B7280;
+      --white:     #FFFFFF;
+      --radius:    12px;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--white);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+      background: var(--white);
+      border-bottom: 1px solid #E5E7EB;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--blue);
+      letter-spacing: -0.5px;
+    }
+    .logo span { color: var(--accent); }
+    nav a.cta-nav {
+      background: var(--blue-mid);
+      color: var(--white);
+      padding: 0.5rem 1.2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+    nav a.cta-nav:hover { background: var(--blue); }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-mid) 100%);
+      color: var(--white);
+      padding: 5rem 2rem 4rem;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(245,166,35,0.2);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 0.3rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.5px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.15;
+      max-width: 700px;
+      margin: 0 auto 1rem;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+    .hero p {
+      font-size: 1.15rem;
+      opacity: 0.85;
+      max-width: 520px;
+      margin: 0 auto 2.5rem;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--blue);
+      padding: 0.85rem 2rem;
+      border-radius: var(--radius);
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 4px 14px rgba(245,166,35,0.4);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(245,166,35,0.5); }
+    .btn-secondary {
+      background: rgba(255,255,255,0.12);
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,0.4);
+      padding: 0.85rem 2rem;
+      border-radius: var(--radius);
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.22); }
+
+    /* ── STATS BAR ── */
+    .stats {
+      background: var(--light);
+      padding: 2rem;
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+      border-bottom: 1px solid #E5E7EB;
+    }
+    .stat { text-align: center; }
+    .stat strong {
+      display: block;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--blue-mid);
+    }
+    .stat span { font-size: 0.85rem; color: var(--muted); }
+
+    /* ── SECTIONS ── */
+    section { padding: 4rem 2rem; max-width: 900px; margin: 0 auto; }
+    section h2 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--blue);
+      margin-bottom: 0.5rem;
+    }
+    section .sub {
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+      font-size: 1rem;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+    .step {
+      background: var(--light);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      position: relative;
+    }
+    .step-num {
+      width: 36px; height: 36px;
+      background: var(--blue-mid);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+    .step h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; color: var(--blue); }
+    .step p { font-size: 0.9rem; color: var(--muted); }
+
+    /* ── WHO IS IT FOR ── */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      border: 2px solid #E5E7EB;
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .card:hover { border-color: var(--blue-mid); box-shadow: 0 4px 20px rgba(43,91,168,0.1); }
+    .card-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .card h3 { font-size: 1.2rem; font-weight: 800; color: var(--blue); margin-bottom: 0.5rem; }
+    .card p { font-size: 0.95rem; color: var(--muted); margin-bottom: 1.5rem; }
+    .card ul { list-style: none; padding: 0; margin-bottom: 1.5rem; }
+    .card ul li { font-size: 0.9rem; color: var(--text); padding: 0.3rem 0; }
+    .card ul li::before { content: "✓ "; color: var(--blue-mid); font-weight: 700; }
+    .card .btn-card {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      width: 100%;
+      text-align: center;
+      transition: transform 0.15s;
+    }
+    .card .btn-card:hover { transform: translateY(-1px); }
+    .btn-worker { background: var(--blue); color: var(--white); }
+    .btn-customer { background: var(--accent); color: var(--blue); }
+
+    /* ── CTA SECTION ── */
+    .cta-section {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-mid) 100%);
+      color: var(--white);
+      text-align: center;
+      padding: 5rem 2rem;
+    }
+    .cta-section h2 { font-size: 2rem; font-weight: 800; margin-bottom: 1rem; color: var(--white); }
+    .cta-section p { opacity: 0.85; max-width: 480px; margin: 0 auto 2rem; }
+    .cta-section .hero-btns { margin-top: 0; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--blue);
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 1.5rem 2rem;
+      font-size: 0.85rem;
+    }
+    footer strong { color: var(--white); }
+
+    /* ── DIVIDER ── */
+    .divider { border: none; border-top: 1px solid #E5E7EB; margin: 0; }
+
+    @media (max-width: 600px) {
+      .hero { padding: 3.5rem 1.2rem 3rem; }
+      .stats { gap: 1.5rem; }
+      section { padding: 3rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Putki<span>Botti</span></div>
+  <a class="cta-nav" href="#ilmoittaudu">Ilmoittaudu</a>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-badge">Tulossa pian — Ilmoittaudu ensimmäisenä</div>
+  <h1>Putkityöt nopeasti,<br><em>ilman soittelua</em></h1>
+  <p>Kuvaa ongelma chatissa. Saat tarjoukset lähialueen ammattilaisilta. Maksa turvallisesti vasta työn valmistuttua.</p>
+  <div class="hero-btns">
+    <a class="btn-primary" href="#ilmoittaudu">Ilmoittaudu asiakkaaksi</a>
+    <a class="btn-secondary" href="#ammattilaisille">Olen putkari →</a>
+  </div>
+</header>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><strong>100%</strong><span>Suomalainen palvelu</span></div>
+  <div class="stat"><strong>0 €</strong><span>Asiakkaalle rekisteröityminen</span></div>
+  <div class="stat"><strong>24/7</strong><span>Hätäpalvelu saatavilla</span></div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section>
+  <h2>Miten se toimii?</h2>
+  <p class="sub">Kolme vaihetta riittää — ei soittelua, ei arvailua.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h3>Kuvaa ongelma</h3>
+      <p>Botti kysyy tarkentavat kysymykset. Kerrot ongelman omin sanoin — ei teknistä osaamista vaadita.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h3>Vertaile tarjouksia</h3>
+      <p>Lähialueen putkarit vastaavat. Näet hinnat ja arviot selkeästi rinnakkain.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h3>Maksa turvallisesti</h3>
+      <p>Rahasi pysyvät tallessa kunnes työ on tehty. QR-koodi varmistaa valmistumisen.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- FOR WHOM -->
+<section id="ilmoittaudu">
+  <h2>Kenelle PutkiBotti sopii?</h2>
+  <p class="sub">Palvelu on suunniteltu sekä asiakkaille että ammattilaisille.</p>
+  <div class="cards">
+
+    <!-- CUSTOMER -->
+    <div class="card">
+      <div class="card-icon">🏠</div>
+      <h3>Asiakas — tarvitset apua</h3>
+      <p>Kotiisi tuli vesivahinko, hana vuotaa tai viemäri tukkeutui? Löydä apua minuuteissa.</p>
+      <ul>
+        <li>Ilmainen käyttö asiakkaille</li>
+        <li>Vertaile hintoja ennen päätöstä</li>
+        <li>Turvallinen maksu — vasta työn jälkeen</li>
+        <li>Hätätapauksessa nopein reitti apuun</li>
+      </ul>
+      <a class="btn-card btn-customer" href="https://09ec33aa.sibforms.com/serve/MUIFAFjjAJwb06RLiKPMnldSV66nDqV9xcr7BUD03Gi0mu1RAQrSlRDpABiZzZbIg3grVxFH1FrN7WQgFdZfnH03xNHiskJZSSGqsE1geclP6WrZUzZGqW5yGEN4zgys0BLYgdm2FXHCRE9PXpxDli_zhsGV5xHSEM9P7sGtyaEkw2n7PC9FuCrQ-upEZrY4v4K8_alJ9r-B8ZZNog==" target="_blank" rel="noopener">
+        Ilmoittaudu asiakkaaksi
+      </a>
+    </div>
+
+    <!-- WORKER -->
+    <div class="card" id="ammattilaisille">
+      <div class="card-icon">🔧</div>
+      <h3>Ammattilainen — teet töitä</h3>
+      <p>Olet putkari tai LVI-asentaja? Hanki lisää keikkoja ilman markkinointia.</p>
+      <ul>
+        <li>Keikkoja suoraan lähialueeltasi</li>
+        <li>Itse hinnoittelet — ei kiinteää listahintaa</li>
+        <li>Maksu automaattisesti tilillesi</li>
+        <li>Solo- tai tiimipaketti</li>
+      </ul>
+      <a class="btn-card btn-worker" href="https://09ec33aa.sibforms.com/serve/MUIFACGVuOV5JNGdNDQ0iGp95njGa2BOqdB2fblDygK8wGoxA1MNSfgfc6CPqHj51ureOLdgtNxxsgtxqWfDOu3qq1M1HveOc8LnDKRYdTcy5dnKq0NW2l68bvGpTI4UfLqq3lSsdcM6elo4r9fGPoeoEpeV1dG9XqgZm08LoNojVHDSWaD41fOUoTaM-nqoX7MLFJW-wRUqYKtg4Q==" target="_blank" rel="noopener">
+        Ilmoittaudu tekijäksi
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA BOTTOM -->
+<div class="cta-section">
+  <h2>Oletko ensimmäisten joukossa?</h2>
+  <p>Palvelu avautuu pian. Ilmoittaudu nyt — saat kutsun ensimmäisenä ja varhaisen käyttäjän edut.</p>
+  <div class="hero-btns">
+    <a class="btn-primary" href="https://09ec33aa.sibforms.com/serve/MUIFAFjjAJwb06RLiKPMnldSV66nDqV9xcr7BUD03Gi0mu1RAQrSlRDpABiZzZbIg3grVxFH1FrN7WQgFdZfnH03xNHiskJZSSGqsE1geclP6WrZUzZGqW5yGEN4zgys0BLYgdm2FXHCRE9PXpxDli_zhsGV5xHSEM9P7sGtyaEkw2n7PC9FuCrQ-upEZrY4v4K8_alJ9r-B8ZZNog==" target="_blank" rel="noopener">Ilmoittaudu asiakkaaksi</a>
+    <a class="btn-secondary" href="https://09ec33aa.sibforms.com/serve/MUIFACGVuOV5JNGdNDQ0iGp95njGa2BOqdB2fblDygK8wGoxA1MNSfgfc6CPqHj51ureOLdgtNxxsgtxqWfDOu3qq1M1HveOc8LnDKRYdTcy5dnKq0NW2l68bvGpTI4UfLqq3lSsdcM6elo4r9fGPoeoEpeV1dG9XqgZm08LoNojVHDSWaD41fOUoTaM-nqoX7MLFJW-wRUqYKtg4Q==" target="_blank" rel="noopener">Ilmoittaudu tekijäksi</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <strong>PutkiBotti</strong> &nbsp;·&nbsp; Palvelu tulossa pian &nbsp;·&nbsp;
+  <a href="mailto:info@putkibotti.fi" style="color: rgba(255,255,255,0.6);">info@putkibotti.fi</a>
+</footer>
+
+</body>
+</html>
